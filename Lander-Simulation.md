@@ -131,64 +131,49 @@ Specifically, the lander cameras are modeled after the Mars Science Laboratory
 
 -   34 mm focal length (21° x 15° FOV)
 
--   *f*/8 lens
+-   f/8 lens
 
--   <span id="_3j2qqm3" class="anchor"></span>ISO 130 (see footnote[^10])
+-   ISO 130 [^1]
 
 The camera simulation is implemented as a Gazebo plugin, which uses a GLSL
 shader to generate the final rendered image. The plugin is used to simulate each
 of the stereo cameras on the lander. It is also utilized by the camera in
-gzclient, Gazebo’s GUI. Camera and image acquisition parameters are settable via
+`gzclient`, Gazebo’s GUI. Camera and image acquisition parameters are settable via
 a number of ROS topics. Adjusting the settings on the gzclient camera is an easy
 way to preview what the lander will see if you make the same adjustments to its
 cameras.
 
-<img src="media/IRGCameraSimPlugins_render_pipeline.png" width="624" height="78" />
+<img src="media/IRGCameraSimPlugins_render_pipeline.png" />
 
-<span id="_1y810tw" class="anchor"></span>*Figure 3. Camera image acquisition
-pipeline model.*
+*Camera image acquisition pipeline model.*
 
 The various steps involved in producing the final rendered camera image are
 illustrated in Figure 3. The circles between the rectangles represent the steps
 performed by our camera simulation.
 
 The following ROS topics can be used to customize camera behavior. Camera
-specific parameters (energy\_conversion, read\_noise, shot\_noise, and
-adc\_bits) default to emulate MSL Mastcam-34 properties. The default exposure is
+specific parameters (`energy_conversion`, `read_noise`, `shot_noise`, and
+`adc_bits`) default to emulate MSL Mastcam-34 properties. The default exposure is
 tuned to capture a properly exposed image in daylight on Europa. Sensor gain and
 gamma default to having no effect.
 
 | ROS topic                                          | Default Value |
 |----------------------------------------------------|---------------|
-| /gazebo/plugins/camera\_sim/exposure               
-                                                     
- /gazebo/plugins/camera\_sim/gui/exposure            | 0.02 sec      |
-| /gazebo/plugins/camera\_sim/energy\_conversion     
-                                                     
- /gazebo/plugins/camera\_sim/gui/energy\_conversion  | 0.01625       |
-| /gazebo/plugins/camera\_sim/read\_noise            
-                                                     
- /gazebo/plugins/camera\_sim/gui/read\_noise         | 0.64          |
-| /gazebo/plugins/camera\_sim/shot\_noise            
-                                                     
- /gazebo/plugins/camera\_sim/gui/shot\_noise         | 0.091         |
-| /gazebo/plugins/camera\_sim/gain                   
-                                                     
- /gazebo/plugins/camera\_sim/gui/gain                | 1.0           |
-| /gazebo/plugins/camera\_sim/gamma                  
-                                                     
- /gazebo/plugins/camera\_sim/gui/gamma               | 1.0           |
-| /gazebo/plugins/camera\_sim/adc\_bits              
-                                                     
- /gazebo/plugins/camera\_sim/gui/adc\_bits           | 12.0          |
+| /gazebo/plugins/camera\_sim/exposure <br> /gazebo/plugins/camera\_sim/gui/exposure                      | 0.02 sec      |
+| /gazebo/plugins/camera\_sim/energy\_conversion <br> /gazebo/plugins/camera\_sim/gui/energy\_conversion  | 0.01625       |
+| /gazebo/plugins/camera\_sim/read\_noise <br> /gazebo/plugins/camera\_sim/gui/read\_noise                | 0.64          |
+| /gazebo/plugins/camera\_sim/shot\_noise <br> /gazebo/plugins/camera\_sim/gui/shot\_noise                | 0.091         |
+| /gazebo/plugins/camera\_sim/gain <br> /gazebo/plugins/camera\_sim/gui/gain                              | 1.0           |
+| /gazebo/plugins/camera\_sim/gamma <br> /gazebo/plugins/camera\_sim/gui/gamma                            | 1.0           |
+| /gazebo/plugins/camera\_sim/adc\_bits <br> /gazebo/plugins/camera\_sim/gui/adc\_bits                    | 12.0          |
 
 Converting light energy to sensor signal is a complex electronic process that
 will be slightly different in each camera model. Since the details of the energy
 conversion process may not be readily available for specific sensors or cameras,
-we represent it with one settable value called energy\_conversion. A gamma
+we represent it with one settable value called `energy_conversion`. A gamma
 adjustment is not found in digital cameras, but we include it as a convenient
-way to adjust what is seen in gzclient. The bit-depth of analog-to-digital
-converter sampling is called adc\_bits. Its effect will be invisible to the
+way to adjust what is seen in `gzclient`. The bit-depth of analog-to-digital
+converter sampling is called `adc_bits`. Its effect will be invisible to the
 human eye unless set very low (lower than 8), but it may have an effect on
 computer image algorithms.
 
@@ -239,3 +224,10 @@ Both topics are published at a default rate of 1Hz. The average computing power,
 average power consumption from other lander functions such as cameras and
 thermal systems, and the battery temperature are estimates which may need to be
 adjusted by the user for more specific cases.
+
+
+[^1]: The equivalent ISO for the KAI-2020 sensor used by the MSL Mastcam-34 is
+    not readily available, so the value for a similar sensor, the KAI-16070, for
+    which the information is available
+    ([*https://www.onsemi.com/pub/Collateral/KAI-16070-D.PDF*](https://www.onsemi.com/pub/Collateral/KAI-16070-D.PDF)),
+    was used.
